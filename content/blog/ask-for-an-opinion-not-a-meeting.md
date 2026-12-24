@@ -42,6 +42,16 @@ One rule comes first: **the invitation has to be real.** If you invite people to
 
 It should sit close to what you sell, but it shouldn't be about what you sell. If you sell warehouse software, "what slows down order picking" works. "The benefits of warehouse software" doesn't.
 
+A good question has three qualities: they can answer it from experience, there's no obvious right answer, and you'd like to know.
+
+> **Too broad:** What do you think about the future of logistics?
+
+> **Too obviously a sales pitch:** How much time do you lose with outdated software?
+
+> **Good:** When a new warehouse opens, what do you wish you'd decided earlier?
+
+If you can guess what everybody will say, choose another question.
+
 ### 2. Choose a format you can deliver
 
 - **A short survey:** three questions, results shared with everyone who answers.
@@ -59,6 +69,20 @@ Here's a simple version you can adapt:
 
 It's about 50 words. It says why them, what's needed and what they get back.
 
+And two more, for other formats.
+
+**For a roundtable:**
+
+> Hi [name], I'm bringing together five or six [role]s for a 45-minute online conversation about [topic]. No slides and no presentations, only an open exchange between people who deal with it every week. Would you like to join, or is there someone on your team who'd enjoy it more?
+
+The last question helps. If it isn't for them, they can still give you a name.
+
+**For someone who posted about the subject:**
+
+> Hi [name], your post about [topic] made me think, especially the part about [detail]. I'm collecting views on this from a few [role]s. Do you see it the same way in smaller companies?
+
+Only mention a detail if you've read the post. People can tell.
+
 ### 4. Leave the pitch out
 
 People will check your profile and see what you do. If the topic is close to your work, the link is obvious. Let them make it.
@@ -66,6 +90,30 @@ People will check your profile and see what you do. If the topic is close to you
 ### 5. Follow through
 
 Send what you promised, when you promised it. This step turns a reply into a relationship, and it's the one most teams skip.
+
+Here's a simple plan for what happens after someone says yes:
+
+| When | What you do |
+|---|---|
+| Same day | Thank them and send the question or the date |
+| After they contribute | Tell them what you found interesting in their answer |
+| When it's finished | Send it to them first, before you publish it |
+| A week later | Share a reaction or a comment from another participant |
+| After that | Stay in touch when you have something relevant |
+
+By the last step you've had five or six useful contacts with someone at a company you want to work with. None of them was a sales message.
+
+## If you invite people to a panel or roundtable
+
+You don't need a big event. Five good people in a video call are enough. A few things make the difference:
+
+- **Invite more people than you need.** Some will cancel on the day.
+- **Mix the group.** Similar roles from companies that don't compete with each other.
+- **Send three questions beforehand.** Nobody likes being put on the spot.
+- **Talk as little as possible.** You're the host. If you use the time to present your product, nobody will come again.
+- **Ask before you quote anyone.** Some people will speak openly only if it stays in the room.
+
+Afterwards you have a summary to share, several ideas for posts and a good reason to contact the people who couldn't make it.
 
 ## When should you mention what you sell?
 
@@ -76,6 +124,14 @@ That's a meeting request too. The difference is that they now have a reason to s
 ## When this won't work
 
 It's a poor fit if you need meetings this week, if you sell a low-priced product at high volume, or if nobody on your team has time to follow through. In those cases a direct, well-targeted message is more honest and more efficient.
+
+## Three ways to get it wrong
+
+**The survey that's really a pitch.** If question four is "Would you like a demo?", they'll remember you for the wrong reason.
+
+**Asking for too much.** Twenty questions isn't an opinion, it's homework. Keep it to three.
+
+**Never sending the result.** They gave you their time. If the report never arrives, you've lost more than a lead.
 
 ## Try it on ten people
 

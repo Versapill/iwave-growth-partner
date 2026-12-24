@@ -20,12 +20,13 @@ from build_services import ARROW, BOOKING_URL, ROOT, SERVICES, SITE, e, footer, 
 SRC = ROOT / "content" / "blog"
 OUT = ROOT / "blog"
 AUTHOR = dict(name="Nick Gheorghita", role="Founder, iWave Digital", url="https://www.linkedin.com/in/nick-gheorghita/", photo="nick")
-LABELS = ["ABM", "LinkedIn", "Social Media", "Outbound", "Google Ads"]
+LABELS = ["ABM", "LinkedIn", "Social Media", "Outbound", "Google Ads", "Websites", "AI Search"]
 FEATURED = ["ask-for-an-opinion-not-a-meeting", "b2b-clients-on-linkedin", "what-is-abm"]  # homepage
-ORDER = ["ask-for-an-opinion-not-a-meeting", "what-is-abm", "b2b-clients-on-linkedin", "704k-views-instagram-reel", "linkedin-email-or-both",
-         "12-week-abm-campaign", "linkedin-lead-magnets", "google-ads-b2b-checks", "abm-buying-triggers", "founder-profile-or-company-page",
+ORDER = ["ask-for-an-opinion-not-a-meeting", "what-is-abm", "b2b-clients-on-linkedin", "recommended-by-chatgpt",
+         "website-visitors-no-leads", "b2b-homepage-section-by-section", "704k-views-instagram-reel", "linkedin-email-or-both",
+         "12-week-abm-campaign", "linkedin-lead-magnets", "google-ads-b2b-checks", "seo-vs-aeo-vs-geo", "good-website-in-days", "abm-buying-triggers", "founder-profile-or-company-page",
          "after-connection-accepted", "how-to-measure-abm", "why-outbound-gets-ignored", "linkedin-profile-checklist", "one-idea-week-of-content",
-         "linkedin-for-manufacturing", "google-ads-vs-linkedin-ads", "commenting-on-prospects-posts", "how-often-to-post-on-linkedin", "physical-mail-in-abm"]
+         "linkedin-for-manufacturing", "industrial-company-websites", "website-readable-for-ai", "google-ads-vs-linkedin-ads", "commenting-on-prospects-posts", "how-often-to-post-on-linkedin", "physical-mail-in-abm"]
 
 
 # ----------------------------------------------------------------- Markdown
@@ -244,7 +245,7 @@ FILTER_JS = '''
 
 
 def index_page(posts):
-    desc = "Practical guides on account-based marketing, LinkedIn lead generation, outbound, social media and Google Ads for B2B teams, with real numbers from client work."
+    desc = "Practical guides on account-based marketing, LinkedIn, outbound, social media, Google Ads, websites and AI search for B2B teams, with real numbers from client work."
     url = f"{SITE}/blog/index.html"
     btn = "min-h-[44px] rounded-full border px-5 text-[15px] font-medium transition hover:border-ink"
     filters = "".join(f'<button type="button" class="{btn} {"border-ink bg-ink text-white" if k == "all" else "border-line bg-white"}" data-filter="{k}" aria-pressed="{"true" if k == "all" else "false"}">{t}</button>'
@@ -257,7 +258,7 @@ def index_page(posts):
       <div class="glow right-[-8%] top-[10%] h-[420px] w-[420px] bg-sky/20" aria-hidden="true"></div>
       <div class="relative mx-auto max-w-site px-4 pb-10 pt-12 sm:px-6 sm:pt-20 lg:px-8">
         <h1 class="max-w-3xl text-[42px] font-semibold leading-[1.04] tracking-[-0.035em] sm:text-6xl">Notes on winning <span class="font-serif font-normal italic">B2B clients</span></h1>
-        <p class="mt-6 max-w-2xl text-lg leading-relaxed text-muted sm:text-xl">Practical guides on ABM, LinkedIn, outbound, social media and Google Ads, with real numbers from client work.</p>
+        <p class="mt-6 max-w-2xl text-lg leading-relaxed text-muted sm:text-xl">Practical guides on ABM, LinkedIn, outbound, ads, websites and AI search, with real numbers from client work.</p>
         <div class="mt-9 flex flex-wrap gap-2" role="group" aria-label="Filter articles by label">{filters}</div>
       </div>
     </section>

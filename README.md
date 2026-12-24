@@ -34,7 +34,7 @@ The booking link, contact email and live domain are set at the top of that file.
 
 ## Editing or adding blog posts
 
-Each post is a Markdown file in `content/blog`. The first lines hold the title, labels, description, linked service and related posts. Available labels: ABM, LinkedIn, Social Media, Outbound, Google Ads. For a new post, add the file and list its name in `ORDER` in `tools/build_blog.py`, then run:
+Each post is a Markdown file in `content/blog`. The first lines hold the title, labels, description, linked service and related posts. Available labels: ABM, LinkedIn, Social Media, Outbound, Google Ads, Websites, AI Search. For a new post, add the file and list its name in `ORDER` in `tools/build_blog.py`, then run:
 
 ```bash
 python3 tools/build_blog.py
