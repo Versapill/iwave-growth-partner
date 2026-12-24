@@ -306,8 +306,8 @@ SERVICES = [
         portfolio=[
             dict(name="ABUZA", industry="Digital assets & crypto", url="https://www.abuza.pro/", image="abuza",
                  text="A premium, market-terminal style platform with live-style charts, wallet connection and a dark, cinematic design."),
-            dict(name="Alkahf Technologies", industry="IT services · UAE", url="https://www.alkahf.ae/", image="alkahf",
-                 text="A bold, modern site for a UAE technology company offering Tally software, cloud solutions, IT support and development."),
+            dict(name="Revive Aesthetics OC", industry="Beauty & skincare studio · California", url="https://www.reviveaestheticsoc.com/", image="revive",
+                 text="A warm, elegant site for a lash, skin and brow studio in Orange County, with service details, Google reviews and easy online booking."),
             dict(name="Mavuus", industry="CMO community & membership", url="https://www.mavuus.com/", image="mavuus",
                  text="A warm, community-led website helping CMOs connect and grow, with clear paths to join or hire a fractional CMO."),
             dict(name="Sparkling Cleaner Services", industry="Home & commercial cleaning", url="https://www.sparklingcleanerservicesd.com/", image="sparkling",
