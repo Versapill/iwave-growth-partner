@@ -354,10 +354,9 @@ SERVICES = [
                ("Audit & roadmap", "We review your marketing and AI setup and map the highest-impact next steps."),
                ("Toolkit & sessions", "You get frameworks, tools, automation drafts and copy feedback, plus working sessions with your team."),
                ("Run it in-house", "Your team executes with confidence, and we stay on call whenever you need us.")],
-        advisors_intro="You'll work directly with the people who build growth and AI systems for our clients every day.",
-        advisors=[("nick", "Nick Gheorghita", "Founder & Head of Growth", "Marketing strategy, LinkedIn and outbound, copywriting and go-to-market."),
-                  ("alex", "Alex Georgiu", "Co-Founder & Head of AI", "AI frameworks, tools and automations that save your team time."),
-                  ("lina", "Lina Boicu", "Head of Content & Creativity", "Content strategy, social media and creative direction for your brand.")],
+        team=[("benjamin", "Benjamin Odor", "Sales Development"),
+              ("nick", "Nick Gheorghita", "Founder"),
+              ("lina", "Lina Boicu", "Partnership Coordinator")],
         case=None, quotes=[],
         faq=[("Who is advisory for?", "Teams that want to build marketing and AI capabilities in-house rather than outsource everything, from founders doing it themselves to marketing teams looking for an expert sounding board."),
              ("How many calls are included?", "As many as you need. We don't cap sessions, because the goal is for your team to get up and running with confidence."),
@@ -742,30 +741,25 @@ def portfolio_section(svc):
 '''
 
 
-def advisors_section(svc):
-    people = svc.get("advisors")
+def team_section(svc):
+    people = svc.get("team")
     if not people:
         return ""
     serif = '<span class="font-serif font-normal italic">'
-    cards = "\n".join(f'''          <li class="overflow-hidden rounded-3xl border border-line bg-white">
-            <div class="aspect-[4/3] overflow-hidden bg-brand-soft">
-              <img src="../assets/team/{img}-wide.webp" alt="{e(name)}" width="1600" height="1000" class="h-full w-full object-cover object-bottom" loading="lazy" />
-            </div>
-            <div class="p-6">
-              <h3 class="text-lg font-semibold tracking-tight">{e(name)}</h3>
-              <p class="text-sm font-medium text-brand">{e(role)}</p>
-              <p class="mt-3 leading-relaxed text-muted">{e(focus)}</p>
-            </div>
-          </li>''' for img, name, role, focus in people)
+    cards = "\n".join(f'''          <li>
+            <img src="../assets/team/{img}.webp" alt="{e(name)}" width="640" height="640" class="aspect-square w-full rounded-2xl object-cover" loading="lazy" />
+            <h3 class="mt-4 font-semibold tracking-tight">{e(name)}</h3>
+            <p class="mt-0.5 text-[15px] text-muted">{e(role)}</p>
+          </li>''' for img, name, role in people)
     return f'''
-    <!-- ============ ADVISORS ============ -->
-    <section id="advisors" class="py-16 sm:py-28">
-      <div class="mx-auto max-w-site px-4 sm:px-6 lg:px-8">
-        <div class="max-w-2xl">
-          <h2 class="text-4xl font-semibold tracking-[-0.03em] sm:text-5xl">Advisors you'll {serif}work with</span></h2>
-          <p class="mt-5 text-lg leading-relaxed text-muted">{e(svc.get("advisors_intro", ""))}</p>
+    <!-- ============ TEAM ============ -->
+    <section id="team" class="py-16 sm:py-28">
+      <div class="mx-auto grid max-w-site gap-10 px-4 sm:px-6 lg:grid-cols-[1fr_2fr] lg:gap-16 lg:px-8">
+        <div>
+          <h2 class="text-4xl font-semibold tracking-[-0.03em] sm:text-5xl">Meet {serif}the team</span></h2>
+          <p class="mt-5 text-lg leading-relaxed text-muted">The people behind iWave Digital.</p>
         </div>
-        <ul class="mt-12 grid gap-6 md:grid-cols-3">
+        <ul class="team-row -mx-4 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-2 sm:mx-0 sm:grid sm:grid-cols-3 sm:gap-6 sm:overflow-visible sm:px-0 sm:pb-0" aria-label="Team members">
 {cards}
         </ul>
       </div>
@@ -935,7 +929,7 @@ def page(svc):
       </div>
     </section>
 
-{case_detail_section(svc)}{case_list_section(svc)}{portfolio_section(svc)}{advisors_section(svc)}
+{case_detail_section(svc)}{case_list_section(svc)}{portfolio_section(svc)}{team_section(svc)}
 {results_section}
 {offers_section(svc)}
     <!-- ============ FAQ ============ -->
