@@ -24,13 +24,23 @@ tailwind.config.js        Tailwind theme (brand colours, fonts)
 
 ## Editing service pages
 
-All six service pages share one template. Their content (copy, stats, case studies, FAQs) lives in `tools/build_services.py`. Edit it there, then regenerate:
+All service pages share one template. Their content (copy, stats, case studies, FAQs) lives in `tools/build_services.py`. Edit it there, then regenerate:
 
 ```bash
 python3 tools/build_services.py
 ```
 
 The booking link, contact email and live domain are set at the top of that file. The homepage (`index.html`) is edited directly.
+
+## Editing or adding blog posts
+
+Each post is a Markdown file in `content/blog`. The first lines hold the title, labels, description, linked service and related posts. Available labels: ABM, LinkedIn, Social Media, Outbound, Google Ads. For a new post, add the file and list its name in `ORDER` in `tools/build_blog.py`, then run:
+
+```bash
+python3 tools/build_blog.py
+```
+
+This updates `blog/`, the "From the blog" block on the homepage and `sitemap.xml`. Posts have no publish dates by design.
 
 ## Rebuilding the CSS
 

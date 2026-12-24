@@ -115,6 +115,43 @@ SERVICES = [
              ("What makes your approach different?", "We treat content and outbound as one system, not two separate tactics. Book a call and we'll walk you through exactly how it works for your business.")],
     ),
     dict(
+        slug="account-based-marketing", tone="brand",
+        name="Account-Based Marketing", title_a="Win the accounts", title_b="that matter most",
+        icon='<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
+        summary="Account-based marketing for B2B teams with long sales cycles: a short list of high-value accounts, every decision-maker mapped, and outreach across LinkedIn, email and mail.",
+        intro="Instead of sending one message to thousands of people, we pick a short list of the companies you most want as clients and build relationships with the people who decide inside each one. No hard selling, just useful conversations that turn into qualified leads.",
+        best_for=["Companies with high-value deals, where one new client justifies real effort",
+                  "Sales cycles of 6 to 24 months with several people involved in the decision",
+                  "Focused markets, where you can name the companies you want to work with"],
+        glance=dict(label="How a campaign is set up",
+                    stats=[("20–50", "carefully chosen companies"),
+                           ("5–10", "decision-makers mapped per company"),
+                           ("12 weeks", "of steady, multi-touch outreach"),
+                           ("3", "channels: LinkedIn, email and mail")]),
+        pillars_intro="Right companies, right people, right timing. Each part makes the next one work better.",
+        pillars=[("Choose the accounts", "A short list, scored and approved.",
+                  "We research companies against your ideal profile and look for buying triggers, such as new leadership, new sites or a change of technology. You approve every name."),
+                 ("Reach the whole team", "Every decision-maker, by role.",
+                  "Finance, IT, operations and daily users care about different things. We map 5 to 10 people per company and write to each one about what matters to them."),
+                 ("Nurture until they're ready", "Useful first, sales later.",
+                  "Comments, questions, invitations and helpful resources build trust over 12 weeks. When someone engages, your sales team gets their details the same day.")],
+        included=[("Account research & scoring", "A target list built on your criteria and buying triggers, with clients and open deals excluded."),
+                  ("Decision-maker mapping", "Names, roles, LinkedIn profiles and verified emails, with context for each person."),
+                  ("LinkedIn outreach", "Profile optimisation, engagement on prospects' posts, and personalised requests and messages."),
+                  ("Role-based email nurture", "Sent from a separate outreach domain to protect your main one, with a clear opt-out."),
+                  ("Optional physical mail", "A handwritten note, printed resource or invitation for prospects who have engaged."),
+                  ("Warm lead handover & reporting", "Same-day handover with full context, monthly reports and a clear review at the end.")],
+        steps=[("Strategy", "We agree on the ideal account, exclusions, messaging and what counts as a qualified lead."),
+               ("Prepare", "We build the account list, map decision-makers and write everything for your approval."),
+               ("Launch & nurture", "Outreach ramps up gradually, with a new angle every week across each channel."),
+               ("Hand over & review", "Warm leads go to your sales team, and you decide whether to scale, adjust or stop.")],
+        case=None, quotes=[],
+        faq=[("How is ABM different from normal outbound?", "Outbound usually contacts many companies, one person at each. ABM chooses a short list of companies and builds relationships with several decision-makers inside each one, with messages written for their role."),
+             ("How long does it take to see results?", "Plan for a 12-week campaign, including 2 to 3 weeks of warm-up. With long sales cycles, we measure engaged accounts, qualified leads and pipeline first, because closed deals come later."),
+             ("Do you contact our existing clients?", "No. You share a list of clients, partners and open deals, and we exclude them before anything goes out."),
+             ("How much of our time does it take?", "Most of it is at the start: approving the account list and messages. After that, you join a short review call and speak to the prospects who are interested.")],
+    ),
+    dict(
         slug="smart-outbound-framework", tone="brand",
         name="Smart Outbound Framework", title_a="Outbound that fills", title_b="your pipeline, not spam folders",
         icon='<path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/>',
@@ -378,16 +415,18 @@ def e(text):
     return escape(text, quote=True)
 
 
-def header():
+def header(active="Services"):
     home = "../index.html"
-    links = [("Work", "#work"), ("About us", "#about"), ("Services", "#services"), ("Process", "#process"), ("Team", "#team"), ("FAQs", "#faq")]
+    links = [("Work", "#work"), ("About us", "#about"), ("Services", "#services"), ("Process", "#process"), ("Team", "#team"), ("FAQs", "#faq"), ("Blog", "../blog/index.html")]
+    def link(h):
+        return h if h.startswith("..") else home + h
     def nav_item(t, h):
-        active = t == "Services"
-        cls = "bg-white text-ink shadow-sm" if active else "text-muted"
-        current = ' aria-current="true"' if active else ""
-        return f'          <li><a href="{home}{h}" class="nav-link block rounded-full px-4 py-2 transition hover:text-ink {cls}"{current}>{t}</a></li>'
+        on = t == active
+        cls = "bg-white text-ink shadow-sm" if on else "text-muted"
+        current = ' aria-current="true"' if on else ""
+        return f'          <li><a href="{link(h)}" class="nav-link block rounded-full px-4 py-2 transition hover:text-ink {cls}"{current}>{t}</a></li>'
     desk = "\n".join(nav_item(t, h) for t, h in links)
-    mob = "\n".join(f'        <li><a href="{home}{h}" class="block border-b border-line py-3">{t}</a></li>' for t, h in links)
+    mob = "\n".join(f'        <li><a href="{link(h)}" class="block border-b border-line py-3">{t}</a></li>' for t, h in links)
     return f'''  <header id="top" class="sticky top-0 z-50 transition-colors" data-header>
     <div class="mx-auto flex max-w-site items-center justify-between gap-4 px-4 py-4 sm:px-6 lg:px-8">
       <a href="{home}" class="flex shrink-0 items-center">
@@ -420,8 +459,8 @@ def header():
 
 def footer():
     home = "../index.html"
-    links = [("Work", "#work"), ("About", "#about"), ("Services", "#services"), ("Process", "#process"), ("Team", "#team"), ("FAQs", "#faq"), ("Contact", "#contact")]
-    items = "\n".join(f'          <li><a href="{home}{h}" class="inline-block py-3 hover:text-ink">{t}</a></li>' for t, h in links)
+    links = [("Work", "#work"), ("About", "#about"), ("Services", "#services"), ("Process", "#process"), ("Team", "#team"), ("FAQs", "#faq"), ("Blog", "../blog/index.html"), ("Contact", "#contact")]
+    items = "\n".join(f'          <li><a href="{h if h.startswith("..") else home + h}" class="inline-block py-3 hover:text-ink">{t}</a></li>' for t, h in links)
     return f'''  <footer class="border-t border-line">
     <div class="mx-auto flex max-w-site flex-col gap-8 px-4 py-12 sm:px-6 md:flex-row md:items-center md:justify-between lg:px-8">
       <div>

@@ -7,3 +7,4 @@ node_modules/
 
 # Raw source material (originals, screen recordings). The site only uses the optimised files in /assets.
 Pictures/
+__pycache__/

@@ -2,7 +2,7 @@
  *  npx tailwindcss@3.4.17 -i tools/tailwind.input.css -o assets/tailwind.css --minify
  */
 module.exports = {
-  content: ['./index.html', './404.html', './services/*.html', './assets/*.js', './tools/*.py'],
+  content: ['./index.html', './404.html', './services/*.html', './blog/*.html', './assets/*.js', './tools/*.py'],
   theme: {
     extend: {
       colors: {

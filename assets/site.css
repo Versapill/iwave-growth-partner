@@ -86,6 +86,31 @@ h1, h2, h3 { text-wrap: balance; }
 .swipe-row > * { flex: 0 0 84%; scroll-snap-align: center; }
 @media (min-width: 640px) { .swipe-row > * { flex-basis: 60%; } }
 
+/* Blog articles */
+.article { font-size: 1.125rem; line-height: 1.75; color: #33343f; }
+.article > * + * { margin-top: 1.25rem; }
+.article h2 { margin-top: 3rem; font-size: 1.75rem; line-height: 1.2; font-weight: 600; letter-spacing: -.02em; color: #0A0A0F; }
+.article h3 { margin-top: 2.25rem; font-size: 1.25rem; line-height: 1.35; font-weight: 600; letter-spacing: -.01em; color: #0A0A0F; }
+.article h2 + *, .article h3 + * { margin-top: .75rem; }
+.article strong { font-weight: 600; color: #0A0A0F; }
+.article a { color: #554DF1; font-weight: 500; text-decoration: underline; text-underline-offset: 3px; }
+.article a:hover { color: #3F37D6; }
+.article ul, .article ol { padding-left: 1.4rem; }
+.article ul { list-style: disc; } .article ol { list-style: decimal; }
+.article li + li { margin-top: .5rem; }
+.article li::marker { color: #554DF1; font-weight: 600; }
+.article ul.checks { list-style: none; padding-left: 0; }
+.article ul.checks li { position: relative; padding-left: 2rem; }
+.article ul.checks li::before { content: ""; position: absolute; left: 0; top: .42em; width: 1.05rem; height: 1.05rem; border: 2px solid #554DF1; border-radius: 5px; }
+.article blockquote { border-left: 3px solid #554DF1; background: #F7F7FB; border-radius: 0 14px 14px 0; padding: 1rem 1.25rem; color: #0A0A0F; }
+.article .table-wrap { overflow-x: auto; border: 1px solid #E6E6EF; border-radius: 16px; }
+.article table { width: 100%; min-width: 30rem; border-collapse: collapse; font-size: 1rem; line-height: 1.5; }
+.article th, .article td { padding: .8rem 1rem; text-align: left; vertical-align: top; }
+.article th { background: #F7F7FB; font-weight: 600; color: #0A0A0F; }
+.article tr + tr td, .article tbody tr td { border-top: 1px solid #E6E6EF; }
+.article img { width: 100%; height: auto; border: 1px solid #E6E6EF; border-radius: 18px; }
+@media (max-width: 639px) { .article { font-size: 1.0625rem; } .article h2 { margin-top: 2.5rem; font-size: 1.5rem; } }
+
 /* FAQ accordion */
 details > summary { list-style: none; }
 details > summary::-webkit-details-marker { display: none; }
