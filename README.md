@@ -18,7 +18,13 @@ assets/
   og-image.jpg            Social share image (1200×630)
 favicon.ico, favicon-*.png, apple-touch-icon.png, site.webmanifest
 robots.txt, sitemap.xml
-tools/build_services.py   Generates the service pages
+tools/build_services.py   Generates the service pages and the Services menu
+tools/build_covers.py      Blog pictures (assets/blog): python3 tools/build_covers.py <article>, then build_blog.py
+tools/home_blocks.py       Homepage visuals: goal picker, service previews, closing calendar
+tools/service_visuals.py   Animated heroes, illustrations and interactive blocks for the service pages
+tools/abm_blocks.py         Chili Group case study for the account-based marketing page
+tools/google_ads_blocks.py  Search demo, illustrations and calculator for the Google Ads page
+vercel.json               Redirects for removed pages
 tailwind.config.js        Tailwind theme (brand colours, fonts)
 ```
 
@@ -41,6 +47,16 @@ python3 tools/build_blog.py
 ```
 
 This updates `blog/`, the "From the blog" block on the homepage and `sitemap.xml`. Posts have no publish dates by design.
+
+## Adding a client location to the map
+
+Add a line to `LOCATIONS` in `tools/build_map.py` (name, latitude, longitude, label side), then run:
+
+```bash
+python3 tools/build_map.py
+```
+
+The map widens by itself if a location falls outside the current view.
 
 ## Rebuilding the CSS
 

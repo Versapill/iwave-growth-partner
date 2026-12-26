@@ -4,12 +4,13 @@
     python3 tools/build_blog.py
 
 Each file starts with a few "key: value" lines (title, labels, description, service,
-related), then a blank line, then the article. The file name is the page address.
+related, picture), then a blank line, then the article. The file name is the page address.
 Supported Markdown: ## and ### headings, paragraphs, **bold**, [links](page.html),
 - and 1. lists, - [ ] checklists, > quotes, tables and ![images](path).
 
 Also refreshes the "From the blog" block on the homepage and adds posts to sitemap.xml.
-After adding a post, list its file name in ORDER.
+After adding a post, list its file name in ORDER and draw its picture with build_covers.py
+("picture" describes it for screen readers).
 """
 import json
 import math
@@ -82,6 +83,7 @@ def load(slug):
     p["labels"] = [x.strip() for x in p["labels"].split(",")]
     p["related"] = [x.strip() for x in p["related"].split(",")]
     assert set(p["labels"]) <= set(LABELS), (slug, p["labels"])
+    assert all((ROOT / "assets" / "blog" / f"{slug}.{x}").exists() for x in ("webp", "jpg")), f"No picture for {slug}: run build_covers.py"
     p["minutes"] = max(1, math.ceil(len(body.split()) / 220))
     return p
 
@@ -98,16 +100,21 @@ def tags(p, link=None):
     return "".join(f'<a href="{link}?label={key(l)}" class="{cls} transition hover:bg-brand hover:text-white">{l}</a>' for l in p["labels"])
 
 
-def card(p, base="", heading="h2"):
-    return f'''          <article class="post-card group relative flex flex-col rounded-3xl border border-line bg-white p-7 transition hover:border-brand/40 hover:shadow-[0_24px_60px_-34px_rgba(85,77,241,.5)]" data-labels="{" ".join(key(l) for l in p["labels"])}">
-            <div class="flex flex-wrap gap-2">{tags(p)}</div>
-            <{heading} class="mt-5 text-xl font-semibold leading-snug tracking-tight"><a href="{base}{p["slug"]}.html" class="after:absolute after:inset-0 after:rounded-3xl group-hover:text-brand">{e(p["title"])}</a></{heading}>
-            <p class="mt-3 leading-relaxed text-muted">{e(p["description"])}</p>
-            <p class="mt-auto pt-6 text-sm text-muted">{p["minutes"]} min read</p>
+def card(p, base="", heading="h2", picture="../assets/blog/", lazy=True):
+    """Article card. picture is the path to the pictures; None leaves the picture out."""
+    img = "" if picture is None else f'''
+            <div class="overflow-hidden rounded-t-[23px]"><img src="{picture}{p["slug"]}.webp" alt="" width="1200" height="675" class="aspect-video w-full object-cover transition duration-500 group-hover:scale-[1.04]"{' loading="lazy"' if lazy else ""} /></div>'''
+    return f'''          <article class="post-card group relative flex flex-col rounded-3xl border border-line bg-white transition hover:border-brand/40 hover:shadow-[0_24px_60px_-34px_rgba(85,77,241,.5)]" data-labels="{" ".join(key(l) for l in p["labels"])}">{img}
+            <div class="flex flex-1 flex-col p-7">
+              <div class="flex flex-wrap gap-2">{tags(p)}</div>
+              <{heading} class="mt-5 text-xl font-semibold leading-snug tracking-tight"><a href="{base}{p["slug"]}.html" class="after:absolute after:inset-0 after:rounded-3xl group-hover:text-brand">{e(p["title"])}</a></{heading}>
+              <p class="mt-3 leading-relaxed text-muted">{e(p["description"])}</p>
+              <p class="mt-auto pt-6 text-sm text-muted">{p["minutes"]} min read</p>
+            </div>
           </article>'''
 
 
-def shell(title, desc, url, og_type, data, body, scripts=""):
+def shell(title, desc, url, og_type, data, body, scripts="", image=("og-image.jpg", 630)):
     ld = "\n".join(f'  <script type="application/ld+json">{json.dumps(d, ensure_ascii=False)}</script>' for d in data)
     return f'''<!doctype html>
 <html lang="en">
@@ -130,13 +137,13 @@ def shell(title, desc, url, og_type, data, body, scripts=""):
   <meta property="og:title" content="{e(title)}" />
   <meta property="og:description" content="{e(desc)}" />
   <meta property="og:url" content="{url}" />
-  <meta property="og:image" content="{SITE}/assets/og-image.jpg" />
+  <meta property="og:image" content="{SITE}/assets/{image[0]}" />
   <meta property="og:image:width" content="1200" />
-  <meta property="og:image:height" content="630" />
+  <meta property="og:image:height" content="{image[1]}" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="{e(title)}" />
   <meta name="twitter:description" content="{e(desc)}" />
-  <meta name="twitter:image" content="{SITE}/assets/og-image.jpg" />
+  <meta name="twitter:image" content="{SITE}/assets/{image[0]}" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -178,7 +185,7 @@ def post_page(p, posts):
     related = "\n".join(card(posts[r], heading="h3") for r in p["related"])
     data = [
         {"@context": "https://schema.org", "@type": "BlogPosting", "headline": p["title"], "description": p["description"], "url": url, "mainEntityOfPage": url,
-         "image": f"{SITE}/assets/og-image.jpg", "keywords": p["labels"], "author": person(),
+         "image": f"{SITE}/assets/blog/{p['slug']}.jpg", "keywords": p["labels"], "author": person(),
          "publisher": {"@type": "Organization", "name": "iWave Digital", "url": f"{SITE}/", "logo": f"{SITE}/assets/iwave-logo.png"}},
         {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": "Home", "item": f"{SITE}/"},
@@ -189,11 +196,12 @@ def post_page(p, posts):
       {crumbs([("Home", "../index.html"), ("Blog", "index.html"), (p["title"], "")])}
       <div class="mt-8 flex flex-wrap gap-2">{tags(p, "index.html")}</div>
       <h1 class="mt-5 text-[34px] font-semibold leading-[1.1] tracking-[-0.03em] sm:text-5xl">{e(p["title"])}</h1>
-      <div class="mt-7 flex items-center gap-3 border-b border-line pb-8">
+      <div class="mt-7 flex items-center gap-3">
         <img src="../assets/team/{AUTHOR["photo"]}.webp" alt="" width="48" height="48" class="h-12 w-12 rounded-full object-cover" />
         <p class="leading-tight"><a href="{AUTHOR["url"]}" target="_blank" rel="noopener author" class="font-semibold hover:text-brand">{AUTHOR["name"]}</a><span class="mt-1 block text-sm text-muted">{AUTHOR["role"]} · {p["minutes"]} min read</span></p>
       </div>
-      <div class="article mt-9">
+      <img src="../assets/blog/{p["slug"]}.webp" alt="{e(p["picture"])}" width="1200" height="675" class="mt-9 aspect-video w-full rounded-3xl object-cover" fetchpriority="high" />
+      <div class="article mt-10">
 {markdown(p["body"])}
       </div>
       <aside class="mt-14 rounded-3xl bg-ink p-7 text-white sm:p-9">
@@ -214,7 +222,7 @@ def post_page(p, posts):
         </div>
       </div>
     </section>'''
-    return shell(f"{p['title']} | iWave Digital", p["description"], url, "article", data, body)
+    return shell(f"{p['title']} | iWave Digital", p["description"], url, "article", data, body, image=(f"blog/{p['slug']}.jpg", 675))
 
 
 FILTER_JS = '''
@@ -250,7 +258,7 @@ def index_page(posts):
     btn = "min-h-[44px] rounded-full border px-5 text-[15px] font-medium transition hover:border-ink"
     filters = "".join(f'<button type="button" class="{btn} {"border-ink bg-ink text-white" if k == "all" else "border-line bg-white"}" data-filter="{k}" aria-pressed="{"true" if k == "all" else "false"}">{t}</button>'
                       for k, t in [("all", "All")] + [(key(l), l) for l in LABELS])
-    cards = "\n".join(card(p) for p in posts.values())
+    cards = "\n".join(card(p, lazy=i > 2) for i, p in enumerate(posts.values()))
     data = [{"@context": "https://schema.org", "@type": "Blog", "name": "iWave Digital Blog", "description": desc, "url": url,
              "blogPost": [{"@type": "BlogPosting", "headline": p["title"], "url": f"{SITE}/blog/{p['slug']}.html", "author": person()} for p in posts.values()]}]
     body = f'''    <section class="relative -mt-[76px] overflow-hidden pt-[76px]">
@@ -274,7 +282,7 @@ def index_page(posts):
 
 
 def home_block(posts):
-    cards = "\n".join(card(posts[s], base="blog/", heading="h3") for s in FEATURED)
+    cards = "\n".join(card(posts[s], base="blog/", heading="h3", picture=None) for s in FEATURED)
     return f'''    <section id="blog" class="bg-surface py-16 sm:py-32">
       <div class="mx-auto max-w-site px-4 sm:px-6 lg:px-8">
         <div class="flex flex-col justify-between gap-6 md:flex-row md:items-end">

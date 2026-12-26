@@ -3,6 +3,7 @@ labels: ABM, Outbound
 description: The best-performing message in one of our ABM campaigns didn't sell anything. It invited people to share their view. Why it worked, and how to copy it.
 service: account-based-marketing
 related: what-is-abm, after-connection-accepted, why-outbound-gets-ignored
+picture: A message asking for someone's opinion, and a friendly reply
 
 "Do you have 15 minutes this week?"
 

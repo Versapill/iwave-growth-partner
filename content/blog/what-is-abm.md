@@ -3,6 +3,7 @@ labels: ABM
 description: Account-based marketing in plain English: how it differs from traditional outreach, when it fits, and how to run a simple first pilot.
 service: account-based-marketing
 related: 12-week-abm-campaign, abm-buying-triggers, how-to-measure-abm
+picture: One target company in the centre, with four decision-makers around it
 
 Account-based marketing (ABM) means you choose a short list of companies you want as clients, then build relationships with the people who make decisions inside each one.
 

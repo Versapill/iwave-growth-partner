@@ -3,6 +3,7 @@ labels: Websites
 description: Nine sections in the order buyers need them, with what each one should say, examples you can adapt and what to leave out.
 service: website-design-development
 related: website-visitors-no-leads, good-website-in-days, industrial-company-websites
+picture: A homepage split into its sections, from the promise to the contact button
 
 A homepage has a simple job. A busy person arrives with a question in mind, and within a minute they should know whether to stay.
 

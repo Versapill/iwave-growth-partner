@@ -3,6 +3,7 @@ labels: LinkedIn, Social Media
 description: Industrial buyers are on LinkedIn, even if they rarely post. What to show, who to reach and how to turn projects you've already done into new conversations.
 service: linkedin-client-acquisition
 related: founder-profile-or-company-page, abm-buying-triggers, one-idea-week-of-content
+picture: A factory project shared as a LinkedIn post
 
 "Our buyers aren't on LinkedIn." It's a common belief in manufacturing, and it's easy to understand. Business comes from trade shows, referrals and long relationships.
 

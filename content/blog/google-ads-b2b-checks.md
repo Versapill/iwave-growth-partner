@@ -1,8 +1,9 @@
 title: Google Ads for B2B: 5 Checks Before You Spend Anything
 labels: Google Ads
 description: Google Ads can work well for B2B, or quietly burn your budget. Five checks to do before launch, including a simple cost calculation.
-service: growth-ai-advisory
+service: google-ads-lead-generation
 related: google-ads-vs-linkedin-ads, how-to-measure-abm, b2b-clients-on-linkedin
+picture: A search bar above a list of five checks
 
 Google Ads has one big strength: it puts you in front of people at the moment they're looking for something. For B2B companies with the right offer, that's hard to beat.
 

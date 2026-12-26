@@ -1,8 +1,9 @@
 title: Google Ads or LinkedIn Ads for High-Ticket B2B?
 labels: Google Ads, LinkedIn
 description: Google knows what people want. LinkedIn knows who they are. How to choose for expensive B2B services, and when to skip ads altogether.
-service: growth-ai-advisory
+service: google-ads-lead-generation
 related: google-ads-b2b-checks, what-is-abm, linkedin-lead-magnets
+picture: A search on one side, a person's profile on the other
 
 The two platforms answer different questions.
 
@@ -95,4 +96,4 @@ Answer in order, and stop at the first "yes":
 3. **Can I describe my buyer by job title and company type?** Test LinkedIn Ads with a useful piece of content.
 4. **None of these?** Work on your positioning first. No platform can fix an unclear offer.
 
-If you're stuck between two of them, that's the kind of question we help with in [Growth & AI Advisory](../services/growth-ai-advisory.html).
+If you're stuck between two of them, it's something we can talk through as part of [Google Ads Lead Generation](../services/google-ads-lead-generation.html).

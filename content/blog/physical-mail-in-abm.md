@@ -3,6 +3,7 @@ labels: ABM
 description: A handwritten note can reopen a conversation that emails can't. Here's when physical mail makes sense in an ABM campaign, what to send, and when to skip it.
 service: account-based-marketing
 related: 12-week-abm-campaign, what-is-abm, linkedin-email-or-both
+picture: A handwritten note coming out of an envelope
 
 Think about how many sales emails you deleted this morning. Now think about how many handwritten envelopes landed on your desk.
 

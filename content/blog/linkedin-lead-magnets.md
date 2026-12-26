@@ -3,6 +3,7 @@ labels: LinkedIn, Social Media
 description: Three lead-magnet posts brought 234,000+ impressions and 6,400+ comments. A look at the numbers, why they worked and how to write your own.
 service: linkedin-client-acquisition
 related: b2b-clients-on-linkedin, one-idea-week-of-content, how-often-to-post-on-linkedin
+picture: A magnet attracting comments
 
 A lead-magnet post offers something useful and asks people to comment if they want it. You've seen them: "Comment GUIDE and I'll send it to you."
 

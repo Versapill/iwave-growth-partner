@@ -3,6 +3,7 @@ labels: Websites
 description: Traffic without enquiries usually has a cause you can find in an afternoon. Eight checks in the right order, from who's visiting to what happens after they click.
 service: website-design-development
 related: b2b-homepage-section-by-section, good-website-in-days, google-ads-b2b-checks
+picture: Many visitors on a website, but an empty inbox
 
 Your statistics look fine. People visit. And yet the contact form stays quiet.
 

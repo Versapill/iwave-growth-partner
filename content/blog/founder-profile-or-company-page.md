@@ -3,6 +3,7 @@ labels: Social Media, LinkedIn
 description: Personal profiles start conversations, company pages build trust. How to split your effort, with real numbers from two B2B clients who used both.
 service: social-media-brand-growth
 related: how-often-to-post-on-linkedin, one-idea-week-of-content, b2b-clients-on-linkedin
+picture: A personal profile next to a company page
 
 If you only have time for one, post from the founder's profile. If you have time for both, give them different jobs.
 

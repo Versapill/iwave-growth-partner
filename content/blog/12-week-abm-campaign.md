@@ -3,6 +3,7 @@ labels: ABM, LinkedIn
 description: What actually happens in a 12-week account-based marketing pilot: the preparation month, the warm-up, the first messages, the follow-ups and the review.
 service: account-based-marketing
 related: what-is-abm, physical-mail-in-abm, after-connection-accepted
+picture: A calendar of twelve campaign weeks
 
 Plenty of articles explain why ABM works. Fewer tell you what someone actually does on a Tuesday in week 5.
 

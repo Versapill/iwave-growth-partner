@@ -1,8 +1,9 @@
 title: SEO vs AEO vs GEO: What B2B Companies Need to Know
 labels: AI Search
 description: Three acronyms, a lot of overlap. What each one means, what really differs, where to put your effort and which claims to be sceptical about.
-service: ai-search-visibility
+service: website-design-development
 related: recommended-by-chatgpt, website-readable-for-ai, one-idea-week-of-content
+picture: Three overlapping circles labelled SEO, AEO and GEO
 
 For years there was one acronym to worry about. Now you hear three, usually from someone who'd like to sell you all of them.
 

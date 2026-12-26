@@ -3,6 +3,7 @@ labels: ABM, Outbound
 description: Timing decides a lot in B2B. These seven signals suggest a company may be open to a conversation, with where to find each one and what to say about it.
 service: account-based-marketing
 related: what-is-abm, why-outbound-gets-ignored, 12-week-abm-campaign
+picture: A radar picking up signals from companies
 
 You can send a perfect message to the perfect company and still hear nothing, because nothing in their world has changed.
 

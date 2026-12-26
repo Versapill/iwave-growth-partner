@@ -3,6 +3,7 @@ labels: Outbound, LinkedIn
 description: One client, 10,000+ emails and 715 LinkedIn requests. A side-by-side look at what each channel delivered, and how to decide where to start.
 service: smart-outbound-framework
 related: why-outbound-gets-ignored, after-connection-accepted, 12-week-abm-campaign
+picture: LinkedIn and email side by side
 
 "Should we do LinkedIn or email?" People tend to have strong opinions on this. I'd rather look at numbers.
 

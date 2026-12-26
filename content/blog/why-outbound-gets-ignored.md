@@ -3,6 +3,7 @@ labels: Outbound
 description: When outreach isn't working, most teams send more of it. Try these six fixes first: list, timing, first line, ask, deliverability and follow-up.
 service: smart-outbound-framework
 related: linkedin-email-or-both, ask-for-an-opinion-not-a-meeting, abm-buying-triggers
+picture: An inbox of ignored messages with one that stands out
 
 When outbound stops working, the usual reaction is to send more. More contacts, more sequences, another inbox.
 

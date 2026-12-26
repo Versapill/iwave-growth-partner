@@ -3,6 +3,7 @@ labels: Social Media, LinkedIn
 description: Two or three posts a week is a good target for most B2B companies. How to pick a rhythm you can keep, what to post and when to do more or less.
 service: social-media-brand-growth
 related: one-idea-week-of-content, founder-profile-or-company-page, linkedin-lead-magnets
+picture: A working week with two posting days marked
 
 For most B2B companies, two or three posts a week on the company page and one or two on a founder's profile is a good target.
 

@@ -3,6 +3,7 @@ labels: Websites
 description: Engineers, plant managers and procurement all visit your site for different reasons. What each one needs to find, and the pages that do the work.
 service: website-design-development
 related: linkedin-for-manufacturing, b2b-homepage-section-by-section, website-visitors-no-leads
+picture: An industrial company's website with a machine drawing and specifications
 
 An industrial buyer doesn't visit your website to be inspired. They want to find out if you can do the job, whether you've done it before and if you'll still be there when something breaks.
 

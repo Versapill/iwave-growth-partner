@@ -3,6 +3,7 @@ labels: Social Media
 description: You don't need five ideas for five posts. A step-by-step way to turn a single client question into a full week of content without repeating yourself.
 service: social-media-brand-growth
 related: how-often-to-post-on-linkedin, linkedin-lead-magnets, founder-profile-or-company-page
+picture: One idea turning into a post for every weekday
 
 "We don't know what to post" is rarely true. If you talk to clients, you hear good ideas every week. The problem is that each one gets used once and then forgotten.
 
@@ -71,7 +72,7 @@ Now that the thinking is done:
 - **Sales calls:** the checklist, as a follow-up
 - **Website:** the full answer as an article or FAQ
 
-The last two are easy to forget. A post fades from the feed within days. An FAQ keeps answering the question for years, including for people who [ask an AI assistant](../services/ai-search-visibility.html) instead of a search engine.
+The last two are easy to forget. A post fades from the feed within days. An FAQ keeps answering the question for years, including for people who [ask an AI assistant](recommended-by-chatgpt.html) instead of a search engine.
 
 ## A 90-minute weekly routine
 

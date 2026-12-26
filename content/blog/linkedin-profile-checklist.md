@@ -3,6 +3,7 @@ labels: LinkedIn
 description: Prospects check your profile before they reply. A section-by-section checklist to turn it from a CV into a page that starts conversations.
 service: linkedin-client-acquisition
 related: b2b-clients-on-linkedin, after-connection-accepted, commenting-on-prospects-posts
+picture: A LinkedIn profile with each section ticked off
 
 You'd never send paid traffic to a web page with no headline, no offer and no button. Many founders do exactly that on LinkedIn every day.
 

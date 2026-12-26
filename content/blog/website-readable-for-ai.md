@@ -1,8 +1,9 @@
 title: Is Your Website Readable for AI? A 10-Point Check
 labels: AI Search, Websites
 description: Ten checks you can do yourself in about 30 minutes to see whether AI assistants can access, read and understand your site. Includes a simple score.
-service: ai-search-visibility
+service: website-design-development
 related: recommended-by-chatgpt, seo-vs-aeo-vs-geo, website-visitors-no-leads
+picture: A web page being scanned, with a score of 8 out of 10
 
 A website can look great to people and be nearly empty to a machine. If the important text sits in images, loads only after a script runs or hides in a PDF, an AI assistant may miss it.
 

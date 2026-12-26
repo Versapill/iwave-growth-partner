@@ -1,8 +1,9 @@
 title: How to Get Your Company Recommended by ChatGPT
 labels: AI Search
 description: Nobody can guarantee a mention, but you can make it far more likely. Six practical steps, what the official guidance says and how to test where you stand.
-service: ai-search-visibility
+service: website-design-development
 related: website-readable-for-ai, seo-vs-aeo-vs-geo, b2b-homepage-section-by-section
+picture: An AI assistant recommending your company first
 
 Open ChatGPT and type: "Which companies would you recommend for [what you do] in [your area]?"
 

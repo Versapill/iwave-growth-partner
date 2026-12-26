@@ -3,6 +3,7 @@ labels: LinkedIn
 description: A thoughtful comment does what a third follow-up can't: it gives before it asks. How to choose posts, what to write and a 15-minute daily routine.
 service: linkedin-client-acquisition
 related: after-connection-accepted, b2b-clients-on-linkedin, linkedin-profile-checklist
+picture: A thoughtful comment under someone's post
 
 You've sent two messages and heard nothing. You're about to write number three.
 

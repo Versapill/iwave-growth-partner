@@ -1,0 +1,8 @@
+{
+  "redirects": [
+    {"source": "/services/ai-search-visibility.html", "destination": "/#services", "permanent": true},
+    {"source": "/services/ai-search-visibility", "destination": "/#services", "permanent": true},
+    {"source": "/services/growth-ai-advisory.html", "destination": "/#services", "permanent": true},
+    {"source": "/services/growth-ai-advisory", "destination": "/#services", "permanent": true}
+  ]
+}

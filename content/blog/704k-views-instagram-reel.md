@@ -3,6 +3,7 @@ labels: Social Media
 description: A waterproof music player for swimmers isn't an obvious viral hit. What one reel with 704,000 views, and eight others with fewer, can teach a niche brand.
 service: social-media-brand-growth
 related: one-idea-week-of-content, how-often-to-post-on-linkedin, founder-profile-or-company-page
+picture: Reels from Sonr Music, including the one with 704K views
 
 [Sonr Music](https://www.instagram.com/sonr.music/) makes a waterproof music player for swimmers. If you don't swim, you'll never need one. If you swim every morning, you've probably wished for one.
 

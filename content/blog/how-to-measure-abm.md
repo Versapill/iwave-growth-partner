@@ -3,6 +3,7 @@ labels: ABM
 description: If deals take a year to close, revenue can't tell you whether a three-month campaign is working. Here's what to track instead.
 service: account-based-marketing
 related: what-is-abm, 12-week-abm-campaign, abm-buying-triggers
+picture: A long timeline with early signs of progress before the deal
 
 Here's an uncomfortable situation. You've run an account-based campaign for three months. Your average deal takes a year to close. Your CEO asks, "So, is it working?"
 

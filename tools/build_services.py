@@ -9,8 +9,14 @@ Every page shares the same header, footer, styles (assets/site.css) and theme
 (assets/tailwind.config.js) as the homepage.
 """
 import json
+import re
 from html import escape
 from pathlib import Path
+
+import abm_blocks as abm
+import google_ads_blocks as ads
+import home_blocks as home_vis
+import service_visuals as vis
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "services"
@@ -68,6 +74,7 @@ SERVICES = [
         best_for=["Founders and fractional professionals who sell high-value services",
                   "Agencies and consultants who want a predictable flow of new clients",
                   "Funded B2B companies ready to turn LinkedIn into a sales channel"],
+        hero_visual=vis.LINKEDIN_HERO, pillar_art=vis.LINKEDIN_ART, calculator=vis.LINKEDIN_TOOL, included_icons=vis.ICONS["linkedin"], script="service-pages.js",
         pillars_intro="Authority content and outbound work as one system, so every message feels like a warm follow-up instead of a cold pitch.",
         pillars=[("Profile branding", "Re-designing your profile.",
                   "Your profile is the first thing a lead checks before they book a call. If it doesn't read like an authority, everything else in the system has to work twice as hard."),
@@ -123,11 +130,7 @@ SERVICES = [
         best_for=["Companies with high-value deals, where one new client justifies real effort",
                   "Sales cycles of 6 to 24 months with several people involved in the decision",
                   "Focused markets, where you can name the companies you want to work with"],
-        glance=dict(label="How a campaign is set up",
-                    stats=[("20–50", "carefully chosen companies"),
-                           ("5–10", "decision-makers mapped per company"),
-                           ("12 weeks", "of steady, multi-touch outreach"),
-                           ("3", "channels: LinkedIn, email and mail")]),
+        hero_visual=vis.ABM_HERO, pillar_art=vis.ABM_ART, calculator=vis.ABM_TOOL, included_icons=vis.ICONS["abm"], script="service-pages.js",
         pillars_intro="Right companies, right people, right timing. Each part makes the next one work better.",
         pillars=[("Choose the accounts", "A short list, scored and approved.",
                   "We research companies against your ideal profile and look for buying triggers, such as new leadership, new sites or a change of technology. You approve every name."),
@@ -145,7 +148,7 @@ SERVICES = [
                ("Prepare", "We build the account list, map decision-makers and write everything for your approval."),
                ("Launch & nurture", "Outreach ramps up gradually, with a new angle every week across each channel."),
                ("Hand over & review", "Warm leads go to your sales team, and you decide whether to scale, adjust or stop.")],
-        case=None, quotes=[],
+        case=None, quotes=[], case_html=abm.CHILI_GROUP,
         faq=[("How is ABM different from normal outbound?", "Outbound usually contacts many companies, one person at each. ABM chooses a short list of companies and builds relationships with several decision-makers inside each one, with messages written for their role."),
              ("How long does it take to see results?", "Plan for a 12-week campaign, including 2 to 3 weeks of warm-up. With long sales cycles, we measure engaged accounts, qualified leads and pipeline first, because closed deals come later."),
              ("Do you contact our existing clients?", "No. You share a list of clients, partners and open deals, and we exclude them before anything goes out."),
@@ -160,6 +163,7 @@ SERVICES = [
         best_for=["B2B companies that need more qualified meetings without hiring more SDRs",
                   "Teams whose current outbound gets ignored, bounced or marked as spam",
                   "Sales-led businesses that want pipeline they can forecast"],
+        hero_visual=vis.OUTBOUND_HERO, pillar_art=vis.OUTBOUND_ART, calculator=vis.OUTBOUND_TOOL, included_icons=vis.ICONS["outbound"], script="service-pages.js",
         pillars_intro="Targeting, messaging and channels work together, so every touchpoint builds on the last instead of starting cold.",
         pillars=[("AI-powered targeting", "The right people, not just more people.",
                   "AI researches and filters your market down to decision-makers who match your ideal-client profile and show signs they're ready to buy."),
@@ -208,11 +212,7 @@ SERVICES = [
         best_for=["B2B and product brands with little or inconsistent social presence",
                   "Teams that want to grow an audience without hiring in-house",
                   "Founders who want a brand that looks as strong as their product"],
-        glance=dict(stats=[("Millions", "of impressions and views across our clients' channels"),
-                           ("31K+", "combined followers across the brands we manage"),
-                           ("704K", "views on a single Instagram reel"),
-                           ("3", "platforms: LinkedIn, Instagram and Facebook")],
-                    platforms=["LinkedIn", "Instagram", "Facebook"]),
+        hero_visual=vis.SOCIAL_HERO, pillar_art=vis.SOCIAL_ART, calculator=vis.SOCIAL_TOOL, included_icons=vis.ICONS["social"], script="service-pages.js",
         pillars_intro="Every brand we grow follows the same proven path, built from scratch around your market and audience.",
         pillars=[("Research", "Competitor and audience analysis.",
                   "We study your competitors, audience and platforms to find the content gaps and angles that will make your brand stand out."),
@@ -236,8 +236,8 @@ SERVICES = [
                  url="https://www.linkedin.com/company/oerp-canada/", industry="IT services & ERP consulting · Odoo Gold Partner",
                  title="A LinkedIn presence that builds B2B trust",
                  body="For OERP Canada, an Odoo Gold Partner helping Canadian businesses run on ERP, we built a LinkedIn content engine that showcases their expertise, team and client results, strengthening brand visibility with the decision-makers they sell to.",
-                 stats=[("148.7K", "impressions in 12 months"), ("2,826", "reactions"), ("2.9K", "followers")],
-                 image=("social/oerp", 1600, 1200, "OERP Canada's LinkedIn company page and 12-month analytics: 148,750 impressions, 2,826 reactions and 172 comments")),
+                 stats=[("148.7K", "impressions in 12 months"), ("2,826", "reactions"), ("3.4K", "followers")],
+                 image=("social/oerp", 1600, 1200, "OERP Canada's LinkedIn company page with 3.4K followers, and 12-month analytics: 148,750 impressions, 2,826 reactions and 172 comments")),
             dict(name="ParcelABC", logo="parcelabc.webp", w=169, h=39, logo_class="h-9 w-auto", platform="Facebook",
                  url="https://www.facebook.com/parcelabc", industry="Shipping & logistics platform",
                  title="From quiet page to 16K followers",
@@ -258,57 +258,6 @@ SERVICES = [
              ("How do you report results?", "You get weekly updates and a monthly report covering reach, engagement, follower growth and leads, plus what we're changing next.")],
     ),
     dict(
-        slug="ai-search-visibility", tone="sky",
-        name="AI Search Visibility", title_a="Get recommended by", title_b="ChatGPT, Gemini and Google AI",
-        icon='<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/><path d="M11 8v6M8 11h6"/>',
-        summary="Generative engine optimisation (GEO) and answer engine optimisation (AEO) that make your brand the answer AI assistants and Google AI Overviews recommend.",
-        intro="Your buyers now ask ChatGPT, Gemini, Perplexity and Google's AI Overviews before they ever visit a website. We optimise your site, content and brand signals so AI engines understand what you do, trust it, and recommend you when it matters.",
-        best_for=["B2B companies whose buyers research with ChatGPT and Google AI",
-                  "Brands with strong SEO that rarely appear in AI answers",
-                  "Teams that want to stay ahead as search shifts from links to answers"],
-        glance=dict(label="Why AI search matters now",
-                    stats=[("25%", "forecast drop in traditional search volume by 2026"),
-                           ("800M+", "people use ChatGPT every week"),
-                           ("2B+", "monthly users see Google AI Overviews"),
-                           ("+23 pts", "AEO score gained for OERP Canada")],
-                    note='Sources: Gartner, Feb 2024 · OpenAI, Oct 2025 · Google, Jul 2025.'),
-        pillars_intro="AI engines decide who to recommend based on how clearly they can read, trust and cite you. We improve all three.",
-        pillars=[("Make it readable", "Technical and structured data.",
-                  "Schema markup, clean metadata and AI-crawler access so engines like ChatGPT and Gemini can parse exactly who you are and what you offer."),
-                 ("Make it quotable", "Answer-ready content.",
-                  "Clear, factual pages and FAQs written in the question-and-answer format AI engines prefer to cite, with the stats and specifics they look for."),
-                 ("Make it trusted", "Authority and brand signals.",
-                  "Consistent entity information, reviews, mentions and third-party citations that give AI engines the confidence to recommend you over competitors.")],
-        included=[("AI visibility audit", "AEO and GEO scoring of your key pages, plus how often AI assistants mention you versus competitors."),
-                  ("Structured data & schema", "Organisation, service, FAQ and review markup that helps AI engines understand your business."),
-                  ("Metadata & technical fixes", "Titles, descriptions, crawlability and AI-crawler access tuned for answer engines."),
-                  ("Answer-ready content", "Pages and FAQs rewritten to answer the questions your buyers actually ask AI."),
-                  ("Brand & citation building", "Consistent business information and mentions across the sources AI engines trust."),
-                  ("Monthly visibility tracking", "Score changes and AI mentions across ChatGPT, Gemini, Perplexity and Google AI Overviews.")],
-        steps=[("Audit", "We score your key pages for AEO and GEO and test how AI assistants describe your brand today."),
-               ("Prioritise", "You get a clear list of fixes, ranked by impact on AI visibility."),
-               ("Optimise", "We implement structured data, metadata and content improvements."),
-               ("Measure & expand", "We re-score, track AI mentions monthly and extend the work across your site.")],
-        case_detail=dict(
-            logo="oerp-canada", name="OERP Canada", w=167, h=40,
-            title="How OERP Canada raised its AI search scores by up to 23 points",
-            body="OERP Canada, an Odoo Gold Partner with 14+ years of experience, 200+ projects delivered and a 4.9/5 Google rating, had all the credibility buyers look for. But its homepage wasn't structured for AI engines to read and cite it. We focused on the page-level signals AI search relies on: structured data, metadata and content.",
-            stats=[("53 → 76", "AEO score out of 100"), ("64 → 82", "GEO score out of 100"),
-                   ("+43%", "improvement in AEO score"), ("+28%", "improvement in GEO score")],
-            parts=[dict(label="Starting point", title="Strong credentials, weak AI signals",
-                        text="OERP's homepage already showed real proof: 14+ years of Odoo expertise, 200+ projects and a 4.9/5 rating. But AI engines struggled to extract it. Before our work, the homepage scored 53/100 for answer engine optimisation (AEO) and 64/100 for generative engine optimisation (GEO).",
-                        images=[("homepage", 1546, 1106, "OERP Canada's homepage: Best Odoo Gold Partner in North America")]),
-                   dict(label="Result", title="Clearer signals, higher scores", stack=True,
-                        text="We improved the homepage's structured data, metadata and content so AI engines can understand who OERP serves, what they offer and why they're trusted. The AEO score rose from 53 to 76 and the GEO score from 64 to 82, putting the homepage solidly in the green on both.",
-                        images=[("before", 1600, 427, "Before: AEO score 53/100, GEO score 64/100"),
-                                ("after", 1600, 427, "After: AEO score 76/100, GEO score 82/100")])]),
-        case=None, quotes=[],
-        faq=[("What's the difference between SEO, AEO and GEO?", "SEO helps you rank in search results. AEO (answer engine optimisation) helps your content get pulled into direct answers, and GEO (generative engine optimisation) helps AI assistants like ChatGPT and Gemini understand, trust and recommend your brand."),
-             ("Does this replace SEO?", "No, it builds on it. Strong SEO foundations help, but AI engines also need structured, quotable and consistent information to cite you."),
-             ("Which AI platforms do you optimise for?", "ChatGPT, Gemini, Perplexity, Claude and Google AI Overviews. The fundamentals that help one engine understand you help them all."),
-             ("How do you measure results?", "We score your pages for AEO and GEO before and after, and track how often and how accurately AI assistants mention your brand each month.")],
-    ),
-    dict(
         slug="website-design-development", tone="sky",
         name="Website Design & Development", title_a="A website that sells,", title_b="live in days, not months",
         icon='<rect x="2" y="3" width="20" height="16" rx="2"/><path d="M2 8h20M6 5.5h.01M9 5.5h.01"/>',
@@ -317,11 +266,7 @@ SERVICES = [
         best_for=["Startups and growing companies that need a premium website fast",
                   "Businesses whose current site looks dated or doesn't convert",
                   "Teams launching a new product, brand or market"],
-        glance=dict(label="Website building at a glance",
-                    stats=[("1–5 days", "from kickoff to a live website"),
-                           ("6", "industries, from SaaS to home services"),
-                           ("100%", "custom design, no generic templates"),
-                           ("Mobile-first", "responsive on every screen size")]),
+        hero_visual=vis.WEBSITE_HERO, pillar_art=vis.WEBSITE_ART, calculator=vis.WEBSITE_TOOL, included_icons=vis.ICONS["website"], script="service-pages.js",
         pillars_intro="Speed doesn't mean shortcuts. Every site goes through the same focused process, compressed into days instead of months.",
         pillars=[("Strategy & copy", "Built to convert, not just to look good.",
                   "We map your audience, offer and goals, then write clear copy and structure every page around one job: turning visitors into leads."),
@@ -358,47 +303,54 @@ SERVICES = [
         faq=[("Can you really build a website in 1 to 5 days?", "Yes. Most of our websites go live within 1 to 5 days of kickoff. Simpler sites can launch in a single day, and larger sites with more pages or integrations take closer to five."),
              ("Do you write the content too?", "Yes. We write conversion-focused copy based on a short kickoff call, so you don't have to start from a blank page. You review and approve everything before launch."),
              ("Will I be able to update the site myself?", "Yes. We hand over a site your team can edit, plus a walkthrough of how to make common updates."),
-             ("Is the website optimised for Google and AI search?", "Every site includes SEO and AI-search foundations like metadata, structured data and clean page structure. For deeper optimisation, pair it with our AI Search Visibility service.")],
+             ("Is the website optimised for Google and AI search?", "Every site includes SEO and AI-search foundations like metadata, structured data and clean page structure.")],
     ),
     dict(
-        slug="growth-ai-advisory", tone="sky",
-        name="Growth & AI Advisory", title_a="Build growth in-house,", title_b="with experts in your corner",
-        icon='<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z"/>',
-        summary="Hands-on marketing and AI advisory for teams that want to run growth themselves: strategy, tools, copywriting, AI frameworks and automations, with as many calls as you need.",
-        intro="Want to build marketing and AI capabilities inside your own team? We advise you on the strategies, tools and copy that work, and hand you ready-to-use AI frameworks, tools and automations, so your team has everything it needs to get going, with expert support on call whenever you need it.",
-        best_for=["Teams that want to run marketing and AI in-house, with expert guidance",
-                  "Founders and marketing leads unsure which tools and strategies to invest in",
-                  "Companies starting with AI that want proven frameworks, not trial and error"],
-        glance=dict(label="Advisory backed by real results",
-                    stats=[("$5M+", "revenue generated for our clients"),
-                           ("15+", "industries we've worked across"),
-                           ("5+ years", "of hands-on AI and marketing"),
-                           ("Unlimited", "advisory calls, as many as you need")]),
-        pillars_intro="Two sides of growth, one team of advisors, and ongoing support so the work actually sticks.",
-        pillars=[("Marketing advisory", "Strategy, tools and copy.",
-                  "We help you choose the right channels, strategies and tools, review and improve your copywriting, and build a plan your team can execute."),
-                 ("AI enablement", "Frameworks, tools and automations.",
-                  "You get ready-to-use AI frameworks, tool recommendations, automation drafts and prompts, tailored to how your team actually works."),
-                 ("Ongoing support", "Calls whenever you need them.",
-                  "We stay on call as your team puts things into practice, with as many sessions as you need to get unstuck and keep moving.")],
-        included=[("Marketing strategy & roadmap", "A clear plan covering channels, priorities and what to do first."),
-                  ("Tool stack recommendations", "Honest advice on the marketing and AI tools worth paying for, and which to skip."),
-                  ("Copywriting reviews", "Feedback and rewrites for your website, outreach, ads and content."),
-                  ("AI frameworks & prompt library", "Proven frameworks and prompts your team can use from day one."),
-                  ("AI tools & automation drafts", "Ready-to-adapt automations and workflows for marketing and sales tasks."),
-                  ("Unlimited advisory calls", "Book as many sessions as you need while your team gets up and running.")],
-        steps=[("Discovery call", "We learn your goals, team, current tools and where you're stuck."),
-               ("Audit & roadmap", "We review your marketing and AI setup and map the highest-impact next steps."),
-               ("Toolkit & sessions", "You get frameworks, tools, automation drafts and copy feedback, plus working sessions with your team."),
-               ("Run it in-house", "Your team executes with confidence, and we stay on call whenever you need us.")],
-        team=[("benjamin", "Benjamin Odor", "Sales Development"),
-              ("nick", "Nick Gheorghita", "Founder"),
-              ("lina", "Lina Boicu", "Partnership Coordinator")],
+        slug="google-ads-lead-generation", tone="sky",
+        name="Google Ads Lead Generation", title_a="Turn Google searches", title_b="into qualified leads",
+        icon='<path d="M4 4l7.5 17 2.3-7.2L21 11.5z"/><path d="M15 15l5 5"/>',
+        summary="Google Ads campaigns planned, written and managed around one goal: more of the right enquiries at a lower cost per lead.",
+        intro="People search Google when they're ready to act. We put your business in front of them with focused campaigns, clear ads and pages that make it easy to get in touch, then keep improving the account so your budget goes to the searches that bring in leads.",
+        best_for=["Businesses whose customers search Google for what they offer",
+                  "Teams already running ads but paying too much per lead",
+                  "Companies that want leads while content and SEO build up"],
+        hero_visual=ads.HERO, pillar_art=ads.PILLAR_ART, calculator=ads.CALCULATOR, script="google-ads.js",
+        pillars_intro="A good campaign gets three things right: who sees the ad, what it says and what happens after the click.",
+        pillars=[("Right searches", "Keywords and targeting.",
+                  "We focus on searches that show real intent to buy or book, in the areas you serve, and block the ones that waste your budget."),
+                 ("Right message", "Ads people want to click.",
+                  "Clear, specific ads that match what the person typed, tested against each other so the better one gets the budget."),
+                 ("Right next step", "Pages and tracking.",
+                  "We check that the page after the click answers the search and makes contact easy, and that every call, form and booking is measured.")],
+        included=[("Account audit", "A review of your current campaigns, search terms and tracking to find wasted spend. No account yet? We start from scratch."),
+                  ("Keyword & competitor research", "The searches worth paying for, what they cost and what competitors are saying."),
+                  ("Campaign setup & ad copy", "Structure, targeting, budgets and ads, ready for your approval before launch."),
+                  ("Lead tracking", "Calls, forms and bookings set up as conversions, so decisions rest on leads and not clicks."),
+                  ("Ongoing optimisation", "Regular work on search terms, bids, budgets and ad tests."),
+                  ("Plain-English reporting", "What you spent, how many leads came in, what each one cost and what we'll change next.")],
+        included_icons=['<circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8M8 11l2 2 4-4"/>',
+                        '<path d="M4 7h10M4 12h7M4 17h5"/><circle cx="16.5" cy="15.5" r="3.5"/><path d="m21 20-2-2"/>',
+                        '<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13 7 4 4"/>',
+                        '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/>',
+                        '<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>',
+                        '<path d="M5 20V10M12 20V4M19 20v-7"/>'],
+        steps=[("Audit", "We look at your offer, your market and any existing campaigns."),
+               ("Plan", "You get target searches, a suggested budget and what a good cost per lead looks like for you."),
+               ("Launch", "We build the campaigns, write the ads, set up tracking and go live once you approve."),
+               ("Improve", "We cut what doesn't work, put more behind what does and report back to you.")],
+        case_detail=dict(
+            logo="revive", name="Revive Aesthetics OC", w=174, h=72, logo_class="h-[72px]",
+            title="How Revive Aesthetics OC cut its cost per lead by 54% in one month",
+            body="Revive Aesthetics OC is a lash, skin and brow studio in Lake Forest, Orange County. In our first month managing their Google Ads, the cost of each lead fell from $81.93 to $37.58, the number of leads grew from 8 to 35, and more of the people who saw an ad clicked on it.",
+            link=("Visit their website", "https://www.reviveaestheticsoc.com/"),
+            compare=[("Cost per lead", "$81.93", "$37.58", "54% lower"),
+                     ("Leads", "8", "35", "4.4× more"),
+                     ("Click-through rate", "3.53%", "4.95%", "40% higher")]),
         case=None, quotes=[],
-        faq=[("Who is advisory for?", "Teams that want to build marketing and AI capabilities in-house rather than outsource everything, from founders doing it themselves to marketing teams looking for an expert sounding board."),
-             ("How many calls are included?", "As many as you need. We don't cap sessions, because the goal is for your team to get up and running with confidence."),
-             ("What do we actually get?", "A marketing roadmap, tool recommendations, copywriting feedback, plus AI frameworks, prompts, tools and automation drafts your team can use right away."),
-             ("Can you also implement things for us?", "Yes. If you'd rather hand parts of the work over, our other services like the LinkedIn Client Acquisition System or Smart Outbound Framework cover done-for-you execution.")],
+        faq=[("How much should we spend on Google Ads?", "It depends on what a click costs in your market and what a new customer is worth to you. We work this out with you before launch, so you know what budget makes sense. The ad budget is paid directly to Google."),
+             ("How quickly will we see leads?", "Ads can start showing soon after launch. The first weeks also show which searches and ads work, so results usually become steadier as we adjust. Revive's numbers above are from the first month."),
+             ("Can you take over our existing account?", "Yes. We start with an audit, keep what works and fix the rest. The account and its data stay yours."),
+             ("Do we need a new landing page?", "Not always. If your current page matches the search and makes it easy to get in touch, we'll use it. If it holds the campaign back, we'll tell you, and we can build a new one.")],
     ),
 ]
 
@@ -415,18 +367,64 @@ def e(text):
     return escape(text, quote=True)
 
 
-def header(active="Services"):
+CHEVRON = '<svg class="svc-chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>'
+
+
+def services_dropdown(base, current=""):
+    """Desktop: the panel under "Services" in the top menu. base is the path to the services folder."""
+    items = "\n".join(
+        f'''                <li><a href="{base}{s["slug"]}.html" class="flex items-center gap-3 rounded-2xl px-3 py-2.5 font-medium transition hover:bg-surface hover:text-brand focus-visible:bg-surface {"text-brand" if s["slug"] == current else "text-ink"}"{' aria-current="page"' if s["slug"] == current else ""}><span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl {tone_classes(s["tone"])[0]}" aria-hidden="true">{icon_svg(s["icon"], 18)}</span>{e(s["name"])}</a></li>'''
+        for s in SERVICES)
+    return f'''            <div class="svc-menu">
+              <ul class="w-[340px] rounded-3xl border border-line bg-white p-2 shadow-[0_24px_60px_-24px_rgba(10,10,15,.35)]" aria-label="Services">
+{items}
+              </ul>
+            </div>'''
+
+
+def services_mobile(base, home_link, current=""):
+    """Phones and tablets: "Services" with a button that opens the list."""
+    items = "\n".join(
+        f'''            <li><a href="{base}{s["slug"]}.html" class="block py-2.5 text-base {"font-medium text-brand" if s["slug"] == current else "text-muted"}"{' aria-current="page"' if s["slug"] == current else ""}>{e(s["name"])}</a></li>'''
+        for s in SERVICES)
+    return f'''        <li class="border-b border-line">
+          <div class="flex items-center justify-between">
+            <a href="{home_link}" class="block flex-1 py-3">Services</a>
+            <button type="button" class="-mr-2 flex h-11 w-11 items-center justify-center rounded-full" aria-expanded="false" aria-controls="mobile-services" aria-label="Show all services" data-svc-toggle>{CHEVRON.replace('width="12" height="12"', 'width="18" height="18"')}</button>
+          </div>
+          <ul id="mobile-services" class="hidden pb-3 pl-4">
+{items}
+          </ul>
+        </li>'''
+
+
+def update_homepage():
+    """Refreshes the services lists in the homepage menu and the homepage visuals (home_blocks.py)."""
+    page = ROOT / "index.html"
+    t = page.read_text(encoding="utf-8")
+    for mark, block in (("SERVICES-MENU", services_dropdown("services/")), ("SERVICES-MOBILE", services_mobile("services/", "#services")), *((f"HOME-{k}", v) for k, v in home_vis.BLOCKS.items())):
+        t, n = re.subn(rf"([ ]*<!-- {mark}:START.*?-->\n).*?([ ]*<!-- {mark}:END -->)", lambda m: m[1] + block + "\n" + m[2], t, flags=re.S)
+        assert n == 1, f"{mark} markers missing in index.html"
+    page.write_text(t, encoding="utf-8")
+
+
+def header(active="Services", current=""):
     home = "../index.html"
-    links = [("Work", "#work"), ("About us", "#about"), ("Services", "#services"), ("Process", "#process"), ("Team", "#team"), ("FAQs", "#faq"), ("Blog", "../blog/index.html")]
+    links = [("Services", "#services"), ("About us", "#about"), ("FAQs", "#faq"), ("Blog", "../blog/index.html")]
     def link(h):
         return h if h.startswith("..") else home + h
     def nav_item(t, h):
         on = t == active
         cls = "bg-white text-ink shadow-sm" if on else "text-muted"
-        current = ' aria-current="true"' if on else ""
-        return f'          <li><a href="{link(h)}" class="nav-link block rounded-full px-4 py-2 transition hover:text-ink {cls}"{current}>{t}</a></li>'
+        current_attr = ' aria-current="true"' if on else ""
+        if t == "Services":
+            return f'''          <li class="svc-nav" data-svc-nav>
+            <a href="{link(h)}" class="nav-link flex items-center gap-1.5 rounded-full px-4 py-2 transition hover:text-ink {cls}"{current_attr}>{t}{CHEVRON}</a>
+{services_dropdown("../services/", current)}
+          </li>'''
+        return f'          <li><a href="{link(h)}" class="nav-link block rounded-full px-4 py-2 transition hover:text-ink {cls}"{current_attr}>{t}</a></li>'
     desk = "\n".join(nav_item(t, h) for t, h in links)
-    mob = "\n".join(f'        <li><a href="{link(h)}" class="block border-b border-line py-3">{t}</a></li>' for t, h in links)
+    mob = "\n".join(f'        <li><a href="{link(h)}" class="block border-b border-line py-3">{t}</a></li>' if t != "Services" else services_mobile("../services/", link(h), current) for t, h in links)
     return f'''  <header id="top" class="sticky top-0 z-50 transition-colors" data-header>
     <div class="mx-auto flex max-w-site items-center justify-between gap-4 px-4 py-4 sm:px-6 lg:px-8">
       <a href="{home}" class="flex shrink-0 items-center">
@@ -448,7 +446,7 @@ def header(active="Services"):
         </button>
       </div>
     </div>
-    <div id="mobile-menu" class="hidden border-t border-line bg-white px-4 pb-6 pt-2 lg:hidden" data-menu>
+    <div id="mobile-menu" class="hidden max-h-[calc(100dvh-76px)] overflow-y-auto border-t border-line bg-white px-4 pb-6 pt-2 lg:hidden" data-menu>
       <ul class="flex flex-col text-lg">
 {mob}
       </ul>
@@ -459,7 +457,7 @@ def header(active="Services"):
 
 def footer():
     home = "../index.html"
-    links = [("Work", "#work"), ("About", "#about"), ("Services", "#services"), ("Process", "#process"), ("Team", "#team"), ("FAQs", "#faq"), ("Blog", "../blog/index.html"), ("Contact", "#contact")]
+    links = [("Work", "#work"), ("Services", "#services"), ("About", "#about"), ("Process", "#process"), ("Team", "#team"), ("FAQs", "#faq"), ("Blog", "../blog/index.html"), ("Contact", "#contact")]
     items = "\n".join(f'          <li><a href="{h if h.startswith("..") else home + h}" class="inline-block py-3 hover:text-ink">{t}</a></li>' for t, h in links)
     return f'''  <footer class="border-t border-line">
     <div class="mx-auto flex max-w-site flex-col gap-8 px-4 py-12 sm:px-6 md:flex-row md:items-center md:justify-between lg:px-8">
@@ -517,8 +515,16 @@ def pillars_section(svc):
     if not svc.get("pillars"):
         return ""
     serif = '<span class="font-serif font-normal italic">'
-    cards = "\n".join(f'''          <li class="flex flex-col rounded-3xl border border-line bg-white p-8">
-            <span class="font-serif text-5xl italic text-brand">{i:02d}</span>
+    art = svc.get("pillar_art")
+    tints = ["from-brand-soft to-sky-soft", "from-sky-soft to-brand-soft", "from-brand-soft to-[#F6E9FB]"]
+    def top(i):
+        if not art:
+            return f'<span class="font-serif text-5xl italic text-brand">{i:02d}</span>'
+        return f'''<div class="-mx-6 -mt-6 mb-1 flex h-[230px] items-center justify-center overflow-hidden rounded-2xl bg-gradient-to-br {tints[(i - 1) % 3]} p-5" aria-hidden="true">
+            {art[i - 1]}
+            </div>'''
+    cards = "\n".join(f'''          <li class="flex flex-col rounded-3xl border border-line bg-white p-8{" transition hover:-translate-y-1 hover:shadow-[0_24px_60px_-34px_rgba(85,77,241,.6)]" if art else ""}">
+            {top(i)}
             <h3 class="mt-6 text-xl font-semibold tracking-tight">{e(t)}</h3>
             <p class="mt-1 font-medium text-ink/80">{e(sub)}</p>
             <p class="mt-4 leading-relaxed text-muted">{e(d)}</p>
@@ -542,12 +548,12 @@ def pillars_section(svc):
 def case_detail_section(svc):
     c = svc.get("case_detail")
     if not c:
-        return ""
+        return svc.get("case_html", "")
     serif = '<span class="font-serif font-normal italic">'
-    stats = "\n".join(f'''            <div class="rounded-2xl bg-surface p-5">
+    stats = "\n".join(f'''            <div class="rounded-2xl bg-white p-5 shadow-[0_18px_40px_-30px_rgba(85,77,241,.7)]">
               <dd class="text-3xl font-semibold tracking-tight sm:text-4xl">{e(v)}</dd>
               <dt class="mt-1 text-sm text-muted">{e(l)}</dt>
-            </div>''' for v, l in c["stats"])
+            </div>''' for v, l in c.get("stats", []))
     def fig(f, w, h, cap):
         return f'''              <figure>
                 <div class="overflow-hidden rounded-2xl border border-line bg-white shadow-lg shadow-brand/10">
@@ -570,7 +576,36 @@ def case_detail_section(svc):
 {figs}
             </div>
           </div>'''
-    imgs = "\n".join(part(i, pt) for i, pt in enumerate(c["parts"]))
+    imgs = "\n".join(part(i, pt) for i, pt in enumerate(c.get("parts", [])))
+    parts_html = f'''
+        <div class="mt-14 space-y-6">
+{imgs}
+        </div>''' if imgs else ""
+    side = f'''          <dl class="grid grid-cols-2 content-start gap-3">
+{stats}
+          </dl>'''
+    if c.get("compare"):
+        num = lambda x: float(x.strip("$%").replace(",", ""))
+        def bar(x, top, who, on):
+            return f'''                <div class="grid items-center gap-x-3 gap-y-1 sm:grid-cols-[92px_1fr]">
+                  <span class="text-sm {"font-semibold" if on else "text-muted"}">{who}</span>
+                  <span class="flex items-center gap-3"><span class="case-bar h-9 rounded-xl {"bg-gradient-to-r from-brand to-sky" if on else "bg-[#CFCDEB]"}" style="--w:{num(x) / top * 100:.1f}"></span><span class="font-semibold {"text-2xl tracking-tight" if on else "text-muted"}">{e(x)}</span></span>
+                </div>'''
+        rows = "\n".join(f'''              <div class="py-6 first:pt-0 last:pb-0">
+                <div class="mb-4 flex items-center justify-between gap-3"><h4 class="font-semibold">{e(l)}</h4><span class="rounded-full bg-brand-soft px-3 py-1 text-sm font-semibold text-brand">{e(ch)}</span></div>
+                <div class="space-y-2">
+{bar(x, max(num(x), num(y)), "Before", False)}
+{bar(y, max(num(x), num(y)), "First month", True)}
+                </div>
+              </div>''' for l, x, y, ch in c["compare"])
+        side = f'''          <div class="divide-y divide-line rounded-3xl bg-white p-6 shadow-[0_30px_70px_-40px_rgba(85,77,241,.6)] sm:p-9" data-bars>
+{rows}
+          </div>'''
+    panel = "rounded-[32px] bg-gradient-to-br from-brand-soft via-surface to-sky-soft p-5 pt-8 sm:p-12 lg:grid-cols-2 lg:items-center lg:gap-14"
+    link_html = ""
+    if c.get("link"):
+        link_html = f'''
+            <a href="{c["link"][1]}" target="_blank" rel="noopener" class="mt-5 inline-flex min-h-[44px] items-center gap-2 font-medium text-brand underline-offset-4 hover:underline">{e(c["link"][0])}<span aria-hidden="true">{ARROW.format(s=14)}</span></a>'''
     quote_html = ""
     if c.get("quote"):
         name, role, text = TESTIMONIALS[c["quote"]]
@@ -587,19 +622,14 @@ def case_detail_section(svc):
     <section id="case-study" class="py-16 sm:py-28">
       <div class="mx-auto max-w-site px-4 sm:px-6 lg:px-8">
         <h2 class="text-4xl font-semibold tracking-[-0.03em] sm:text-5xl">Case {serif}study</span></h2>
-        <div class="mt-12 grid gap-10 lg:grid-cols-[1.1fr_1fr] lg:gap-16">
+        <div class="mt-12 grid gap-10 {panel}">
           <div>
             <img src="../assets/logos/{c["logo"]}.webp" alt="{e(c["name"])}" width="{c["w"]}" height="{c["h"]}" class="{c.get("logo_class", "h-9")} w-auto" loading="lazy" />
             <h3 class="mt-6 text-2xl font-semibold tracking-tight sm:text-3xl">{e(c["title"])}</h3>
-            <p class="mt-4 text-lg leading-relaxed text-muted">{e(c["body"])}</p>{quote_html}
+            <p class="mt-4 text-lg leading-relaxed text-muted">{e(c["body"])}</p>{link_html}{quote_html}
           </div>
-          <dl class="grid grid-cols-2 content-start gap-3">
-{stats}
-          </dl>
-        </div>
-        <div class="mt-14 space-y-6">
-{imgs}
-        </div>
+{side}
+        </div>{parts_html}
       </div>
     </section>
 '''
@@ -696,7 +726,7 @@ def case_list_section(svc):
         stats = "\n".join(f'''                <div>
                   <dd class="text-2xl font-semibold tracking-tight sm:text-3xl">{e(v)}</dd>
                   <dt class="mt-1 text-sm leading-snug text-muted">{e(l)}</dt>
-                </div>''' for v, l in c["stats"])
+                </div>''' for v, l in c.get("stats", []))
         logo_cls = c.get("logo_class", "h-9 w-auto")
         f, w, h, alt = c["image"]
         return f'''          <article class="grid items-center gap-10 rounded-3xl bg-surface p-6 sm:p-10 {cols} lg:gap-12">
@@ -825,11 +855,35 @@ def structured_data(svc):
 def page(svc):
     icon_bg, accent = tone_classes(svc["tone"])
     best = "\n".join(f'''              <li class="flex gap-3"><span class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-brand text-white" aria-hidden="true">{CHECK}</span><span>{e(b)}</span></li>''' for b in svc["best_for"])
+    def mark(i):
+        icons = svc.get("included_icons")
+        if not icons:
+            return f'<span class="flex h-8 w-8 items-center justify-center rounded-full {icon_bg}" aria-hidden="true">{CHECK}</span>'
+        return f'<span class="flex h-12 w-12 items-center justify-center rounded-2xl {"bg-sky-soft text-sky-dark" if i % 2 else "bg-brand-soft text-brand"}" aria-hidden="true">{icon_svg(icons[i], 24)}</span>'
     included = "\n".join(f'''          <li class="bg-white p-7">
-            <span class="flex h-8 w-8 items-center justify-center rounded-full {icon_bg}" aria-hidden="true">{CHECK}</span>
+            {mark(i)}
             <h3 class="mt-5 font-semibold">{e(t)}</h3>
             <p class="mt-2 leading-relaxed text-muted">{e(d)}</p>
-          </li>''' for t, d in svc["included"])
+          </li>''' for i, (t, d) in enumerate(svc["included"]))
+    page_script = f'\n  <script src="../assets/{svc["script"]}"></script>' if svc.get("script") else ""
+    hero_cols = "lg:grid-cols-[1.1fr_1fr] lg:items-center" if svc.get("hero_visual") else "lg:grid-cols-[1.35fr_1fr] lg:items-end"
+    hero_side = svc.get("hero_visual") or f'''        <aside class="rise rise-4 rounded-3xl border border-line bg-white/80 p-8 backdrop-blur">
+          <h2 class="font-semibold">Best for</h2>
+          <ul class="mt-5 space-y-4 leading-relaxed text-muted">
+{best}
+          </ul>
+        </aside>'''
+    # with a visual in the hero, "Best for" moves to a strip underneath
+    best_strip = f'''
+    <section class="border-y border-line bg-surface">
+      <div class="mx-auto grid max-w-site gap-5 px-4 py-8 sm:px-6 lg:grid-cols-[auto_1fr] lg:items-center lg:gap-14 lg:px-8">
+        <h2 class="font-serif text-3xl italic">Best for</h2>
+        <ul class="grid gap-4 leading-snug md:grid-cols-3 md:gap-8">
+{best}
+        </ul>
+      </div>
+    </section>
+''' if svc.get("hero_visual") else ""
     steps = "\n".join(f'''          <li class="border-t border-white/20 pt-6">
             <p class="text-sm font-medium text-white/60">Step {i}</p>
             <h3 class="mt-3 text-xl font-semibold">{e(t)}</h3>
@@ -907,14 +961,14 @@ def page(svc):
 <body class="bg-white font-sans text-ink">
   <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-ink focus:px-4 focus:py-2 focus:text-white">Skip to content</a>
 
-{header()}
+{header(current=svc["slug"])}
 
   <main id="main">
     <!-- ============ HERO ============ -->
     <section class="relative -mt-[76px] overflow-hidden pt-[76px]">
       <div class="glow left-[-10%] top-[10%] h-[480px] w-[480px] bg-brand/20" aria-hidden="true"></div>
       <div class="glow right-[-8%] top-[20%] h-[480px] w-[480px] bg-sky/20" aria-hidden="true"></div>
-      <div class="relative mx-auto grid max-w-site gap-10 px-4 pb-14 pt-10 sm:gap-12 sm:px-6 sm:pb-20 sm:pt-20 lg:grid-cols-[1.35fr_1fr] lg:items-end lg:px-8">
+      <div class="relative mx-auto grid max-w-site gap-10 px-4 pb-14 pt-10 sm:gap-12 sm:px-6 sm:pb-20 sm:pt-20 {hero_cols} lg:px-8">
         <div>
           <nav aria-label="Breadcrumb" class="text-sm text-muted">
             <ol class="flex flex-wrap items-center gap-2">
@@ -936,16 +990,11 @@ def page(svc):
             <a href="#included" class="inline-flex h-11 items-center self-start rounded-full px-4 font-medium text-ink underline-offset-4 hover:underline sm:self-auto">See what's included</a>
           </div>
         </div>
-        <aside class="rise rise-4 rounded-3xl border border-line bg-white/80 p-8 backdrop-blur">
-          <h2 class="font-semibold">Best for</h2>
-          <ul class="mt-5 space-y-4 leading-relaxed text-muted">
-{best}
-          </ul>
-        </aside>
+{hero_side}
       </div>
     </section>
 
-{glance_section(svc)}{pillars_section(svc)}
+{best_strip}{glance_section(svc)}{pillars_section(svc)}{svc.get("calculator", "")}
     <!-- ============ INCLUDED ============ -->
     <section id="included" class="bg-surface py-16 sm:py-28">
       <div class="mx-auto max-w-site px-4 sm:px-6 lg:px-8">
@@ -988,7 +1037,7 @@ def page(svc):
           <div class="glow -left-20 -top-20 h-[360px] w-[360px] bg-sky/50" aria-hidden="true"></div>
           <div class="glow -bottom-24 -right-20 h-[360px] w-[360px] bg-white/20" aria-hidden="true"></div>
           <div class="relative">
-            <h2 class="mx-auto max-w-3xl text-4xl font-semibold tracking-[-0.03em] sm:text-6xl">Let's talk about <span class="font-serif font-normal italic">{e(svc["name"].lower())}</span></h2>
+            <h2 class="mx-auto max-w-3xl text-4xl font-semibold tracking-[-0.03em] sm:text-6xl">Let's talk about <span class="font-serif font-normal italic">{e(svc["name"].lower().replace("google ads", "Google Ads").replace("linkedin", "LinkedIn"))}</span></h2>
             <p class="mx-auto mt-6 max-w-xl text-lg leading-relaxed text-white/85">Book a free 30-minute growth call. We'll look at where you are today and show you exactly what we'd build.</p>
             <div class="mt-10 flex flex-col items-center justify-center gap-5 sm:flex-row">
               <a href="{BOOKING_URL}" target="_blank" rel="noopener" class="group inline-flex items-center gap-4 rounded-full bg-white py-2 pl-7 pr-2 font-medium text-ink transition hover:bg-ink hover:text-white">
@@ -1015,7 +1064,7 @@ def page(svc):
 
 {footer()}
 
-  <script src="../assets/site.js"></script>
+  <script src="../assets/site.js"></script>{page_script}
 </body>
 </html>
 '''
@@ -1026,3 +1075,5 @@ if __name__ == "__main__":
     for svc in SERVICES:
         (OUT / f"{svc['slug']}.html").write_text(page(svc), encoding="utf-8")
         print(f"services/{svc['slug']}.html")
+    update_homepage()
+    print("homepage services menu")

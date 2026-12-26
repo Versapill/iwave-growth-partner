@@ -3,6 +3,7 @@ labels: Websites
 description: Yes, if the decisions are made quickly and the scope is clear. What happens each day, what slows projects down and which websites need more time.
 service: website-design-development
 related: b2b-homepage-section-by-section, website-visitors-no-leads, industrial-company-websites
+picture: A website being built over five days
 
 Yes, for many businesses. But probably not for the reason you'd expect.
 

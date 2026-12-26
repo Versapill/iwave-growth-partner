@@ -3,6 +3,7 @@ labels: LinkedIn, Outbound
 description: The first message after a connection decides whether you get a conversation or silence. Five openers you can adapt, what to avoid and how to follow up.
 service: linkedin-client-acquisition
 related: ask-for-an-opinion-not-a-meeting, commenting-on-prospects-posts, linkedin-profile-checklist
+picture: A connection accepted, and the first message being written
 
 They accepted. Within a minute, a message lands: "Thanks for connecting! We help companies like yours to..."
 

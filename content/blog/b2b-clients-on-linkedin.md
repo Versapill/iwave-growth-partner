@@ -3,6 +3,7 @@ labels: LinkedIn
 description: Profile, content and outreach only work when they work together. This is the system behind 41 qualified meetings in six months for one SaaS co-founder.
 service: linkedin-client-acquisition
 related: linkedin-profile-checklist, linkedin-lead-magnets, after-connection-accepted
+picture: Three connected steps: a LinkedIn profile, a post and a conversation
 
 Most people treat LinkedIn as three separate jobs. They tidy up their profile once, post when they have time, and send a few messages when the pipeline looks thin.
 
